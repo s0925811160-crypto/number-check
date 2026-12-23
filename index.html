@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>數字易經命格計算</title>
-<meta name="claude:search" content="數字易經命格與八星磁場計算器。輸入手機號碼、家用電話、身分證字號、車牌、出生年月日、銀行帳號或信用卡號，英文字母依 A=1 到 Z=26 換算，相鄰數字兩兩配對成天醫、生氣、延年、伏位、絕命、五鬼、六煞、禍害八星，算出能量分數、等級與主磁場，並附逐組解讀、組合說明與個性財運事業感情健康的詳細解析。白底墨字配朱紅印章色，像一張命理批註紙；又稱手機號碼吉凶、門號健檢、號碼磁場分析。">
+<meta name="claude:search" content="數字易經命格與八星磁場計算器。輸入手機號碼、家用電話、身分證字號、車牌、出生年月日、銀行帳號或信用卡號，英文字母依 A=1 到 Z=26 換算，相鄰數字兩兩配對成天醫、生氣、延年、伏位、絕命、五鬼、六煞、禍害八星，算出能量分數、等級與主磁場，並附一步一步的計算過程、各類號碼算法說明、逐組解讀、組合說明與個性財運事業感情健康的詳細解析。白底墨字配朱紅印章色，像一張命理批註紙；又稱手機號碼吉凶、門號健檢、號碼磁場分析。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -93,6 +93,17 @@ h3.sub{font-size:22px;font-weight:900;margin:30px 0 12px}
 .dc dl{margin:0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 10px;font-size:15px}
 .dc dt{font-weight:700}
 .dc dd{margin:0}
+.calc{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:10px}
+.calc li{counter-increment:c;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:14px 16px;background:var(--paper);border-radius:12px}
+.calc li::before{content:counter(c);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:900 18px "Noto Serif TC",serif}
+.calc .t{font:900 18px "Noto Serif TC",serif}
+.calc p{margin:0;font-size:15px}
+.calc p b{color:var(--red);letter-spacing:1px}
+.calc .ln{display:block;margin:6px 0;font-weight:500;overflow-wrap:anywhere}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:22px}
+.types div{padding:14px 16px;border-radius:12px;background:var(--paper);font-size:15px}
+.types b{display:block;font:900 18px "Noto Serif TC",serif;margin-bottom:4px}
+.types p{margin:4px 0 0}
 .low{background:var(--paper)}
 .low p{max-width:70ch;color:var(--soft);margin:6px 0}
 </style>
@@ -137,6 +148,20 @@ h3.sub{font-size:22px;font-weight:900;margin:30px 0 12px}
       <div><b>5 的規則</b>5 出現在號碼頭尾時視為 0；出現在中間時直接刪除，前後兩碼相連配對。</div>
       <div><b>手機號碼</b>開頭共同的 0 不列入計算，從第二碼開始看。</div>
       <div><b>分數</b>吉星每組 +500、凶星 −500、五鬼 −1500，依組數換算成 100 分制，50 分為中線。</div>
+      <div><b>等級</b>90 分以上神隊友、75 分以上好隊友、40 分以上需留意、40 分以下需要調整；有五鬼或凶星兩組以上，最高只到需留意。</div>
+      <div><b>主磁場（命格）</b>出現組數最多的星就是主磁場；組數相同時，取位置較後面、越接近結果的那顆。</div>
+      <div><b>結尾磁場</b>最後一組代表事情的結果與收成，是看號碼時最受重視的位置之一。</div>
+      <div><b>能量等級</b>每顆星的八個數字分四級：最強、次強、次弱、最弱，等級越高影響越明顯；含 0 的組合能量被隱藏。</div>
+    </div>
+    <h2 style="margin-top:40px">各類號碼怎麼算</h2>
+    <div class="types">
+      <div><b>手機號碼</b><p>格式：09 開頭共 10 碼。</p><p>做法：去掉開頭的 0，剩下 9 碼處理 5 之後兩兩配對，共 8 組左右。</p><p>意義：天天使用，一般認為最直接影響日常運勢、人際與財運。</p></div>
+      <div><b>家用電話</b><p>格式：含區碼，例如 02-2345-6789。</p><p>做法：區碼開頭的 0 不算，區碼其餘數字和電話號碼一起配對。</p><p>意義：一般認為代表家運與家人的整體運勢。</p></div>
+      <div><b>身分證</b><p>格式：1 個英文字母加 9 碼數字。</p><p>做法：字母依 A=1 到 Z=26 換成數字（例如 A→1、K→11），接上後面 9 碼一起配對，不去開頭。</p><p>意義：先天數字，代表個性底色，無法更改，適合了解自己。</p></div>
+      <div><b>車牌</b><p>格式：英文字母與數字，例如 ABC-1368。</p><p>做法：字母依 A=1 到 Z=26 換算，橫線不算，依原本順序排成一串配對。</p><p>意義：一般認為與出行平安、外出運有關。</p></div>
+      <div><b>出生年月日</b><p>格式：西元年月日。</p><p>做法：排成 8 碼，例如 1985 年 6 月 13 日 → 19850613，再處理 5 與 0 後配對。</p><p>意義：本命數字，代表天生的性格與人生基調。</p></div>
+      <div><b>帳戶</b><p>格式：銀行帳號，只看數字。</p><p>做法：整串帳號（不去開頭）處理 5 與 0 後配對。</p><p>意義：一般認為與財庫、存錢守財有關。</p></div>
+      <div><b>信用卡</b><p>格式：卡號 16 碼，只看數字。</p><p>做法：整串卡號處理 5 與 0 後配對。</p><p>意義：一般認為與消費習慣、花錢方式有關。</p></div>
     </div>
   </div>
 </section>
@@ -216,7 +241,9 @@ function prep(raw){
   const ch=[...num];
   const proc=ch.map((c,i)=>c!=='5'?c:(i===0||i===ch.length-1)?'0':'').join('');
   if(proc.length<2)throw new Error('處理後的有效數字不足兩碼，無法配對。');
-  return {conv,num,proc,hasAlpha:/[A-Z]/.test(up)};
+  const letters=[...up].filter(c=>/[A-Z]/.test(c)).map(c=>c+'='+(c.charCodeAt(0)-64));
+  const fives=ch.map((c,i)=>c!=='5'?null:{i:i+1,act:(i===0||i===ch.length-1)?(i===0?'在開頭，視為 0':'在結尾，視為 0'):'在中間，直接刪除'}).filter(Boolean);
+  return {raw,conv,num,proc,hasAlpha:/[A-Z]/.test(up),letters,fives};
 }
 
 function analyze(proc){
@@ -291,10 +318,36 @@ function run(){
     <div class="score"><div class="ji">吉星<b>${ji}</b></div><div class="xi">凶星<b>${xi}</b></div><div>共配對<b>${res.length}</b></div></div>
     <p class="hint">出現五鬼，或凶星達兩組以上，等級最高只到「需留意」。</p>
   </div>`;
-  renderDetail(res,score,lvText,top,last,num,ji,xi);
+  renderDetail(res,score,lvText,top,last,num,ji,xi,p,stars);
 }
 
-function renderDetail(res,score,lvText,top,last,num,ji,xi){
+function stepsHTML(p,res,score,lvText,stars,top,num){
+  const n=res.length,st=[];
+  const T=TYPES.find(x=>x.id===type);
+  // 1 取數字
+  st.push(['取出數字',`輸入「${esc(p.raw)}」，只保留數字${p.hasAlpha?'，英文字母依 A=1、B=2…Z=26 換算（'+p.letters.join('、')+'）':''}${/[^0-9A-Za-z]/.test(p.raw)?'，符號與空白不算':''}，得到 <b>${p.conv}</b>。`]);
+  // 2 開頭 0
+  if(type==='phone'||type==='home')st.push(['去掉開頭的 0',`${type==='phone'?'所有手機號碼都是 09 開頭':'市話區碼都是 0 開頭'}，這個 0 是大家共同的數字，不代表個人磁場，所以不列入計算，剩下 <b>${p.num}</b>。`]);
+  // 3 處理 5
+  st.push(['處理 5',p.fives.length?`5 有放大、加強的作用，本身不單獨成組。這組號碼的 5：${p.fives.map(f=>`第 ${f.i} 碼${f.act}`).join('；')}。處理後得到 <b>${p.proc}</b>。`:`號碼裡沒有 5，這一步不用處理，仍是 <b>${p.proc}</b>。`]);
+  // 4 配對
+  st.push(['兩兩配對',`從左到右，每相鄰兩碼配成一組（第 1、2 碼一組，第 2、3 碼一組……），${p.proc.length} 碼共配出 <b>${n}</b> 組。每組查八星能量表得到磁場：<span class="ln">${res.map(r=>`${r.pr}→${r.orig}${r.orig!==r.fin?`→承接為${r.fin}`:''}`).join('、')}</span>`]);
+  if(res.some(r=>r.orig==='伏位'))st.push(['0 與伏位的處理',(res.some(r=>r.pr.includes('0'))?'含 0 的組合代表能量被隱藏，一律先算伏位。':'')+'伏位（包括 11、22 這類重複數字）像變色龍，會承接前一組的磁場；第一組沒有前一組，才保留伏位本身。這組號碼：'+res.filter(r=>r.orig==='伏位').map(r=>`${r.pr} ${r.fin==='伏位'?'保留為伏位':'承接為「'+r.fin+'」'}`).join('、')+'。']);
+  // 5 計分
+  const pts=res.map(r=>RAW[r.fin]),tot=pts.reduce((a,b)=>a+b,0);
+  st.push(['計算分數',`吉星每組 +500，六煞、禍害、絕命每組 −500，五鬼每組 −1500。<span class="ln">${res.map((r,i)=>`${r.fin} ${pts[i]>0?'+':''}${pts[i]}`).join('、')}</span>總和 ${tot>0?'+':''}${tot}。換算成 100 分：50 ${tot<0?'−':'＋'} ${Math.abs(tot)} ÷（${n} 組 × 1000）× 100 ＝ ${(50+tot/(n*1000)*100).toFixed(1)}，四捨五入${(50+tot/(n*1000)*100)>100||(50+tot/(n*1000)*100)<0?'並限制在 0 到 100 之間':''}為 <b>${score} 分</b>。`]);
+  // 6 等級
+  const bad=res.filter(r=>!BY[r.fin].j).length,g5=res.some(r=>r.fin==='五鬼');
+  const why=g5?'號碼裡有五鬼，':bad>=2?`凶星有 ${bad} 組（兩組以上），`:'';
+  st.push(['判定等級',`${why?why+'等級最高只能到「需留意」；':''}分數 90 以上神隊友（五星）、75 以上好隊友（四星）、40 以上需留意（兩星）、40 以下需要調整（一星）。這組 ${score} 分，判定為 <b>${lvText}</b>（${stars} 星）。`]);
+  // 7 主磁場
+  const cnt=STARS.filter(s=>num[s.k]).sort((a,b)=>num[b.k]-num[a.k]).map(s=>`${s.k} ${num[s.k]} 組`).join('、');
+  const tie=STARS.filter(s=>num[s.k]===num[top.k]).length>1;
+  st.push(['找主磁場（命格）',`統計每顆星出現的組數：${cnt}。出現最多的就是主磁場${tie?'；組數一樣時，取位置比較後面、越接近結果的那顆':''}，所以是 <b>${top.k}</b>。最後一組 ${res[n-1].pr} 是 <b>${res[n-1].fin}</b>，當作結尾磁場。`]);
+  return '<ol class="calc">'+st.map(([h,b])=>`<li><b class="t">${h}</b><p>${b}</p></li>`).join('')+'</ol>';
+}
+
+function renderDetail(res,score,lvText,top,last,num,ji,xi,p,stars){
   const n=res.length,T=TYPES.find(x=>x.id===type);
   const tone=score>=90?'整體能量非常好，吉星主導，屬於很有助力的號碼。':score>=75?'整體能量不錯，吉星明顯多於凶星，大方向順利。':score>=50?'整體能量中上，有助力也有需要注意的地方。':score>=40?'整體能量普通，吉凶互見，好壞都會感受到。':'整體能量偏弱，凶星影響較明顯，建議多留意或考慮調整。';
   const present=STARS.filter(s=>num[s.k]);
@@ -321,7 +374,7 @@ function renderDetail(res,score,lvText,top,last,num,ji,xi){
   const L=[['個性','per'],['財運','money'],['事業','work'],['感情','love'],['健康','health'],['建議','tip']];
   const cards=order.map(s=>`<div class="dc" style="--c:${s.c}"><h4>${s.k}（${s.w}）<small>${s.j?'吉星':'凶星'}・出現 ${num[s.k]} 組</small></h4><dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${DETAIL[s.k][b]}</dd>`).join('')}</dl></div>`).join('');
 
-  $('det').innerHTML=`<h2>詳細解析</h2><div class="ov">${ov}</div><h3 class="sub">逐組解讀</h3><div class="seq">${seq}</div><h3 class="sub">出現的磁場詳解</h3><div class="dets">${cards}</div>`;
+  $('det').innerHTML=`<h2>詳細解析</h2><div class="ov">${ov}</div><h3 class="sub">計算過程</h3>${stepsHTML(p,res,score,lvText,stars,top,num)}<h3 class="sub">逐組解讀</h3><div class="seq">${seq}</div><h3 class="sub">出現的磁場詳解</h3><div class="dets">${cards}</div>`;
   $('detband').hidden=false;
 }
 
