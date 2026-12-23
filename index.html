@@ -1,1 +1,352 @@
-Get-Content -Raw -Encoding UTF8 "C:\Users\User\AppData\Local\Temp\claude\s\622756585827\scratchpad\numcalc\index.html" | Set-Clipboard; (Get-Clipboard -Raw).Length
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數字易經命格計算</title>
+<meta name="claude:search" content="數字易經命格與八星磁場計算器。輸入手機號碼、家用電話、身分證字號、車牌、出生年月日、銀行帳號或信用卡號，英文字母依 A=1 到 Z=26 換算，相鄰數字兩兩配對成天醫、生氣、延年、伏位、絕命、五鬼、六煞、禍害八星，算出能量分數、等級與主磁場，並附逐組解讀、組合說明與個性財運事業感情健康的詳細解析。白底墨字配朱紅印章色，像一張命理批註紙；又稱手機號碼吉凶、門號健檢、號碼磁場分析。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#171311,#f1ebe5);--soft:light-dark(#6b625c,#a99f97);--line:light-dark(#e6ded8,#352d29);--red:light-dark(#c8281e,#ff5a4c);--paper:light-dark(#faf6f2,#1e1916);--ji:light-dark(#1f6f5c,#5fd0b0);--xiong:light-dark(#c8281e,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:16px}
+.top{background:var(--red);color:#fff}
+.top p{margin:10px 0 0;max-width:62ch;opacity:.94}
+.seal{display:inline-grid;place-items:center;width:58px;height:58px;border:3px solid #fff;border-radius:6px;font:900 22px/1 "Noto Serif TC",serif;margin-bottom:14px;writing-mode:vertical-rl;letter-spacing:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:500 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#val{flex:1 1 260px;min-height:52px;font:500 22px/1 "Noto Sans TC",sans-serif;letter-spacing:2px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+#go{min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 18px "Noto Sans TC",sans-serif;cursor:pointer}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.err{color:var(--red);font-weight:700;margin:12px 0 0}
+.steps{display:grid;gap:6px;margin:22px 0 0;padding:16px 18px;background:var(--paper);border-radius:14px}
+.steps div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:baseline}
+.steps span{color:var(--soft);font-size:14px}
+.steps b{font:900 24px/1.3 "Noto Serif TC",serif;letter-spacing:3px;overflow-wrap:anywhere}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.pair{border-radius:12px;padding:12px 14px;background:var(--paper);border-inline-start:6px solid var(--c)}
+.pair b{font:900 22px "Noto Serif TC",serif;color:var(--c)}
+.pair .n{font:700 20px "Noto Sans TC",sans-serif;letter-spacing:2px;margin-inline-start:8px}
+.pair small{display:block;color:var(--soft);font-size:13px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,4vw,48px);align-items:start}
+@media(max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
+.main{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px}
+.main .k{font-size:14px;opacity:.75}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.main .sc{font:900 clamp(56px,10vw,84px)/1 "Noto Serif TC",serif}
+.main .lv{font:900 26px "Noto Serif TC",serif}
+.main .st{font-size:22px;letter-spacing:2px;color:#f0b429}
+.main hr{border:0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin:16px 0}
+.main .s{font:900 40px/1 "Noto Serif TC",serif;margin:6px 0 8px}
+.main p{margin:6px 0 0}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center}
+.bar span:first-child{font-weight:700;color:var(--c)}
+.track{height:18px;background:var(--paper);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--c)}
+.score{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 0}
+.score div{font-size:14px;color:var(--soft)}
+.score b{display:block;font:900 34px/1.1 "Noto Serif TC",serif}
+.ji b{color:var(--ji)}.xi b{color:var(--xiong)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td:first-child{text-align:start;font:900 20px "Noto Serif TC",serif;color:var(--c);white-space:nowrap}
+td:nth-child(2){font-size:14px;text-align:start}
+td.n{font-weight:700;font-size:18px;letter-spacing:1px;white-space:nowrap}
+tr.j td:first-child::after{content:"吉";font:700 12px "Noto Sans TC";margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:var(--ji);color:var(--bg);vertical-align:middle}
+tr.x td:first-child::after{content:"凶";font:700 12px "Noto Sans TC";margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:var(--xiong);color:var(--bg);vertical-align:middle}
+.abc{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:22px}
+@media(max-width:600px){.abc{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.abc div{background:var(--paper);border-radius:8px;text-align:center;padding:6px 0;font-size:14px}
+.abc b{display:block;font:900 18px "Noto Serif TC",serif}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.rules div{padding:14px 16px;border-radius:12px;background:var(--paper);font-size:15px}
+.rules b{display:block;font:900 18px "Noto Serif TC",serif;color:var(--red);margin-bottom:4px}
+#detband{border-top:1px solid var(--line)}
+.ov{font-size:17px;max-width:75ch}
+.ov p{margin:0 0 10px}
+.ov b{color:var(--red)}
+h3.sub{font-size:22px;font-weight:900;margin:30px 0 12px}
+.seq{display:grid;gap:10px}
+.seq div{padding:12px 16px;border-radius:12px;background:var(--paper);border-inline-start:6px solid var(--c)}
+.seq .h{font-weight:700}
+.seq .h b{color:var(--c);font-family:"Noto Serif TC",serif;font-size:19px}
+.seq p{margin:4px 0 0;font-size:15px}
+.seq .cb{color:var(--red);font-weight:500}
+.dets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dc{padding:16px 18px;border-radius:14px;background:var(--paper);border-top:6px solid var(--c)}
+.dc h4{margin:0 0 8px;font:900 24px "Noto Serif TC",serif;color:var(--c)}
+.dc h4 small{font:500 14px "Noto Sans TC",sans-serif;color:var(--soft);margin-inline-start:8px}
+.dc dl{margin:0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.dc dt{font-weight:700}
+.dc dd{margin:0}
+.low{background:var(--paper)}
+.low p{max-width:70ch;color:var(--soft);margin:6px 0}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="seal">易數</div>
+    <h1>數字易經命格計算</h1>
+    <p>輸入號碼，英文字母換成數字，相鄰兩碼配成一組，對照八星磁場：四吉星生氣、天醫、延年、伏位，四凶星六煞、禍害、五鬼、絕命。0 和 5 是決定數字能量的關鍵。</p>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="號碼種類"></div>
+    <form class="row" id="f">
+      <input id="val" autocomplete="off" inputmode="numeric" aria-label="輸入號碼">
+      <button id="go" type="submit">計算</button>
+    </form>
+    <p class="hint" id="hint"></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section class="band" id="sumband" hidden>
+  <div class="wrap sum" id="sum"></div>
+</section>
+
+<section class="band" id="detband" hidden>
+  <div class="wrap" id="det"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>八星能量表</h2>
+    <div class="scroll"><table><thead><tr><th>八星（五行）</th><th>特質</th><th>最強</th><th>次強</th><th>次弱</th><th>最弱</th></tr></thead><tbody id="ref"></tbody></table></div>
+    <div class="abc" id="abc" aria-label="英文字母換算"></div>
+    <div class="rules">
+      <div><b>0 的規則</b>含 0 的組合算伏位；伏位會承接前一組的磁場，第一組才保留伏位本身。</div>
+      <div><b>5 的規則</b>5 出現在號碼頭尾時視為 0；出現在中間時直接刪除，前後兩碼相連配對。</div>
+      <div><b>手機號碼</b>開頭共同的 0 不列入計算，從第二碼開始看。</div>
+      <div><b>分數</b>吉星每組 +500、凶星 −500、五鬼 −1500，依組數換算成 100 分制，50 分為中線。</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band low">
+  <div class="wrap">
+    <p>計算全部在你的瀏覽器裡完成，號碼不會被儲存或傳送；身分證、帳戶、信用卡號在頁面重新載入後不會保留。</p>
+    <p>規則依數字易經常見的八星能量表與門號健檢算法整理，不代表任何老師或機構。命理說法沒有科學驗證，請當作參考，重大決定別只看號碼。</p>
+  </div>
+</footer>
+</main>
+
+<script>
+{
+const STARS=[
+ {k:'生氣',w:'木',j:1,c:'#2e8b57',t:'貴人、人緣、開朗、隨緣',p:['14','41','67','76','39','93','28','82'],say:'貴人運好，人際上容易得到幫助與機會。'},
+ {k:'天醫',w:'土',j:1,c:'#1f6f5c',t:'財富、聰明、婚姻、善良',p:['13','31','68','86','49','94','27','72'],say:'財運有助力，感情與婚姻也較順。'},
+ {k:'延年',w:'金',j:1,c:'#2457a6',t:'領導、事業、成功、健康',p:['19','91','78','87','34','43','26','62'],say:'事業心與責任感強，適合穩定往目標推進。'},
+ {k:'伏位',w:'木',j:1,c:'#6a5acd',t:'等待、保守、被動、思考',p:['11','22','99','88','66','77','33','44'],say:'步調穩，習慣想清楚再行動。'},
+ {k:'六煞',w:'水',j:0,c:'#d2691e',t:'桃花、人際、情緒、糾葛',p:['16','61','47','74','38','83','29','92'],say:'人情與感情容易牽絆，記得替自己設界線。'},
+ {k:'禍害',w:'土',j:0,c:'#8b5a2b',t:'口才、鐵齒、暴躁、病痛',p:['17','71','89','98','46','64','23','32'],say:'口舌是非與瑣事較多，說話留點餘地。'},
+ {k:'五鬼',w:'火',j:0,c:'#b5498a',t:'智慧、才華、變化、凶險',p:['18','81','79','97','36','63','24','42'],say:'錢來得快也去得快，先管好收支與備用金。'},
+ {k:'絕命',w:'金',j:0,c:'#c8281e',t:'投資、極端、直爽、孤獨',p:['12','21','69','96','48','84','37','73'],say:'容易衝太快、起伏大，投資與決策多想一步。'}
+];
+const DETAIL={
+ 生氣:{per:'個性開朗隨和、樂觀好相處，遇到困難容易轉念，身邊常有人願意拉一把。',money:'財運靠人脈與機會帶動，合作、介紹、轉介容易帶來收入，但不是爆發型，屬於細水長流。',work:'適合業務、服務、公關、教育等需要與人互動的工作，貴人提攜是升遷關鍵。',love:'異性緣與人緣都不錯，感情多半溫和順利，但太隨緣時容易錯過時機。',health:'心情好、恢復力佳；要留意因為太隨性而作息不規律。',tip:'主動經營人脈、多參加聚會與合作，把好人緣轉成實際機會；做決定時別太隨波逐流。'},
+ 天醫:{per:'聰明善良、心地好，對人大方，重視家庭與伴侶，給人可靠的感覺。',money:'八星中最主要的財星，正財運佳、賺錢能力強，努力容易有回報。',work:'適合金融、醫療、顧問、照顧與服務相關工作，靠專業與信用累積財富。',love:'婚姻感情的代表星，容易遇到好對象，對伴侶體貼，家庭和樂。',health:'整體健康不錯；太替別人著想時容易累積壓力。',tip:'善良要有原則，借錢、作保多想一下；財來時記得儲蓄與規劃，把賺到的留下來。'},
+ 延年:{per:'責任感強、有主見、做事認真負責，是天生的領導者與照顧者。',money:'靠能力與專業賺錢，收入穩定，屬於辛苦但扎實的財。',work:'事業星，適合主管、創業、專業技術等需要扛責任的位置，容易被賦予重任。',love:'在感情中常扮演照顧者，可靠但有時太強勢、太固執，需要多傾聽。',health:'代表長壽與體力好，但容易操勞過度，肩頸與睡眠要留意。',tip:'學會分工與授權，別什麼都自己扛；放軟身段溝通，事業與感情都會更順。'},
+ 伏位:{per:'沉穩內斂、有耐心，習慣想清楚再行動，是蓄勢待發的能量。',money:'財運平穩，不易大起大落，但也較少突然的大財；適合長期累積。',work:'適合需要耐心與專注的工作，如研究、行政、技術；容易久待同一個位置。',love:'感情慢熱、專一，但被動，常等對方開口而錯過時機。',health:'作息規律，但久坐少動、悶在心裡的情緒要記得抒發。',tip:'機會來時要敢踏出去；伏位會放大前一組磁場，前面是吉就更吉、是凶就更凶。'},
+ 六煞:{per:'細心敏感、重感情、有審美眼光，很在意別人的感受，人際手腕好。',money:'錢常花在人情、交際與感情上，容易因為心軟而付出過多。',work:'適合美感、設計、服務、公關等需要細膩與溝通的工作；人際糾紛是主要困擾。',love:'桃花多、感情豐富，但也容易陷入三角、糾葛或反覆不定的關係。',health:'情緒起伏大、容易焦慮失眠，皮膚與內分泌較敏感。',tip:'替自己設界線、學會說不；感情與金錢分清楚，情緒低落時先別做重大決定。'},
+ 禍害:{per:'口才好、反應快、能言善道，但也容易嘴硬、愛計較、脾氣急。',money:'可以靠嘴賺錢（業務、講師、談判），但也容易因口舌是非或衝動破財。',work:'適合需要說服力的工作；要小心說話得罪人、被小人中傷。',love:'容易因為一句話吵架，相處上需要多一點包容與溫柔。',health:'要留意呼吸道、口腔與小病痛不斷，以及暴躁帶來的身心壓力。',tip:'說話前停三秒、少爭輸贏；重要事情留下文字紀錄，避免口頭糾紛。'},
+ 五鬼:{per:'聰明有才華、點子多、反應靈活，但想法多變、不喜歡受拘束。',money:'錢來得快去得也快，容易有意外收入，也容易有意外支出，是最需要理財紀律的磁場。',work:'適合創意、企劃、科技、自由業等需要變化與靈感的工作；不適合太死板的環境。',love:'感情變化多、來得快也走得快，需要多一點穩定與信任。',health:'容易用腦過度、睡不好，作息不規律；也要小心突發狀況。',tip:'固定儲蓄、預留備用金，避免衝動消費與投機；把聰明才智用在正途上最能發揮。'},
+ 絕命:{per:'直爽果斷、敢衝敢拚、有魄力，但個性極端，容易一意孤行。',money:'敢投資也敢花，財運大起大落，可能大賺也可能大賠，偏財波動大。',work:'適合需要衝勁與決斷的工作，如業務、投資、創業；但容易忙碌奔波、事倍功半。',love:'愛恨分明，感情容易衝動，也可能因個性太硬而孤單。',health:'容易過勞、意外與發炎，要注意肝膽與血壓。',tip:'投資前多評估、分散風險、保留退路；放慢腳步，別為了贏而賭上全部。'}
+};
+const LV_NOTE={最強:'能量最強，影響最明顯',次強:'能量偏強，影響明顯',次弱:'能量偏弱，影響較溫和',最弱:'能量最弱，影響輕微','含 0':'含 0，能量被隱藏、轉為伏位'};
+const COMBO={
+ '生氣天醫':'貴人帶財：透過人脈、合作或介紹帶來收入。','天醫生氣':'財來人旺：有錢後人緣更好，樂於分享也容易得到回報。',
+ '延年天醫':'能力生財：靠專業與努力賺錢，收入扎實。','天醫延年':'財富穩固：賺到的錢守得住，事業也跟著穩。',
+ '生氣延年':'貴人助事業：有人提攜、機會多，事業容易往上走。','延年生氣':'能力受肯定：做事認真被看見，人緣與口碑跟著來。',
+ '天醫絕命':'有錢敢投資：財來後容易大筆投入，要小心先賺後賠。','絕命天醫':'先破後得：經歷投資或冒險後反而得財，屬於高風險高報酬。',
+ '五鬼絕命':'意外破財：突發狀況或投機導致損失，最需要留意。','絕命五鬼':'衝動後變動：一時衝動帶來後續的不穩定與開銷。',
+ '五鬼天醫':'偏財運：點子或副業有機會變成錢，靈活生財。','天醫五鬼':'財來財去：賺得到也花得快，要記得留住錢。',
+ '六煞五鬼':'感情生變：人際或感情問題引發變動。','五鬼六煞':'變動帶來情緒困擾：環境改變讓心情起伏。',
+ '禍害絕命':'口舌惹禍：言語衝突演變成較大的損失或決裂。','絕命禍害':'衝動之後口舌多：做事太衝，引來是非與抱怨。',
+ '六煞禍害':'感情口角：人際或感情中容易吵架。','禍害六煞':'口舌傷感情：說話不小心影響關係。',
+ '延年絕命':'能力強但易過勞：拚過頭、太衝動，要注意身體。','絕命延年':'衝出成績：敢拚之後建立事業基礎。',
+ '生氣五鬼':'朋友多但易被拖累：人情往來帶來額外開銷。','六煞天醫':'因感情得財：人際或伴侶帶來財運。'
+};
+const CTX={phone:'手機號碼天天使用，一般認為影響日常運勢、人際與財運最直接。',home:'家用電話一般認為代表家運，影響家庭和諧與家人整體運勢。',id:'身分證號碼一般視為先天數字，代表本身的個性底色，無法更改，適合拿來了解自己。',plate:'車牌一般認為與出行平安、外出運有關。',birth:'出生年月日是本命數字，一般認為代表天生的性格與人生基調。',bank:'銀行帳戶一般認為與財庫有關，影響存錢與守財。',card:'信用卡號一般認為與消費習慣、花錢方式有關。'};
+const BY={},MAP={};
+STARS.forEach(s=>{BY[s.k]=s;s.p.forEach((x,i)=>MAP[x]={s,lv:['最強','次強','次弱','最弱'][Math.floor(i/2)]})});
+const RAW={生氣:500,天醫:500,延年:500,伏位:500,六煞:-500,禍害:-500,絕命:-500,五鬼:-1500};
+const TYPES=[
+ {id:'phone',n:'手機號碼',ph:'0912345678',h:'台灣 09 開頭的 10 碼手機號碼。開頭的 0 不列入計算。',sens:0},
+ {id:'home',n:'家用電話',ph:'02-2345-6789',h:'含區碼，例如 02-2345-6789。區碼開頭的 0 不列入計算。',sens:0},
+ {id:'id',n:'身分證',ph:'A123456789',h:'英文字母依 A=1 到 Z=26 換成數字。',sens:1},
+ {id:'plate',n:'車牌',ph:'ABC-1368',h:'英文字母依 A=1 到 Z=26 換成數字，符號不算。',sens:0},
+ {id:'birth',n:'出生年月日',ph:'',h:'以西元年月日（例如 19850613）排成一串數字計算。',sens:0},
+ {id:'bank',n:'帳戶',ph:'銀行帳號',h:'只看數字。帳號不會被儲存或傳送。',sens:1},
+ {id:'card',n:'信用卡',ph:'卡號 16 碼',h:'只看數字。卡號不會被儲存或傳送，頁面也不會記住。',sens:1}
+];
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let type='phone';
+
+function prep(raw){
+  const up=raw.toUpperCase();
+  const conv=[...up].map(c=>/[A-Z]/.test(c)?String(c.charCodeAt(0)-64):/\d/.test(c)?c:'').join('');
+  let num=conv;
+  if(type==='phone'){
+    if(!/^09\d{8}$/.test(conv))throw new Error('請輸入台灣 09 開頭的 10 碼手機號碼。');
+    num=conv.slice(1);
+  }else if(type==='home'){
+    if(!/^0[2-8]\d{7,8}$/.test(conv))throw new Error('請輸入含區碼的市話號碼，例如 02-2345-6789。');
+    num=conv.slice(1);
+  }
+  const ch=[...num];
+  const proc=ch.map((c,i)=>c!=='5'?c:(i===0||i===ch.length-1)?'0':'').join('');
+  if(proc.length<2)throw new Error('處理後的有效數字不足兩碼，無法配對。');
+  return {conv,num,proc,hasAlpha:/[A-Z]/.test(up)};
+}
+
+function analyze(proc){
+  const res=[];let prev='';
+  for(let i=0;i<proc.length-1;i++){
+    const pr=proc[i]+proc[i+1];
+    const orig=pr.includes('0')?'伏位':MAP[pr].s.k;
+    const fin=orig==='伏位'&&prev?prev:orig;
+    res.push({pr,orig,fin,lv:pr.includes('0')?'含 0':MAP[pr].lv});
+    prev=fin;
+  }
+  const raw=res.reduce((a,r)=>a+RAW[r.fin],0);
+  const score=Math.max(0,Math.min(100,Math.round(50+raw/(res.length*1000)*100)));
+  return {res,score};
+}
+
+function level(score,res){
+  const bad=res.filter(r=>!BY[r.fin].j).length;
+  if(res.some(r=>r.fin==='五鬼')||bad>=2)return score<40?[1,'需要調整']:[2,'需留意'];
+  if(score>=90)return [5,'神隊友'];
+  if(score>=75)return [4,'好隊友'];
+  if(score>=40)return [2,'需留意'];
+  return [1,'需要調整'];
+}
+
+function renderTabs(){
+  $('tabs').innerHTML=TYPES.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${t.id===type}">${t.n}</button>`).join('');
+  const t=TYPES.find(x=>x.id===type),v=$('val');
+  v.type=type==='birth'?'date':type==='phone'||type==='home'?'tel':'text';
+  v.inputMode=type==='id'||type==='plate'?'text':'numeric';
+  v.placeholder=t.ph;
+  $('hint').textContent=t.h;
+}
+
+function run(){
+  const raw=$('val').value.trim(),out=$('out'),sum=$('sum');
+  $('sumband').hidden=true;sum.innerHTML='';$('detband').hidden=true;$('det').innerHTML='';
+  if(!raw){out.innerHTML='';return}
+  let p;
+  try{p=prep(raw)}catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  const {res,score}=analyze(p.proc);
+  const steps=[['原始數字',p.hasAlpha?p.conv+'（字母已換算）':p.conv]];
+  if(p.num!==p.conv)steps.push(['去掉開頭 0',p.num]);
+  if(p.proc!==p.num)steps.push(['處理 5 之後',p.proc]);
+  out.innerHTML='<div class="steps">'+steps.map(s=>`<div><span>${s[0]}</span><b>${esc(s[1])}</b></div>`).join('')+'</div>'+
+   '<div class="pairs">'+res.map(r=>{const s=BY[r.fin];return `<div class="pair" style="--c:${s.c}"><b>${s.k}</b><span class="n">${r.pr}</span><small>${s.j?'吉星':'凶星'} · ${r.lv}${r.orig!==r.fin?' · 伏位承接前組':''}</small></div>`}).join('')+'</div>';
+
+  const num={};STARS.forEach(s=>num[s.k]=0);res.forEach(r=>num[r.fin]++);
+  const order=STARS.slice().sort((a,b)=>num[b.k]-num[a.k]||(lastIdx(b.k)-lastIdx(a.k)));
+  function lastIdx(k){for(let i=res.length-1;i>=0;i--)if(res[i].fin===k)return i;return -1}
+  const top=order[0],last=BY[res[res.length-1].fin];
+  const ji=res.filter(r=>BY[r.fin].j).length,xi=res.length-ji;
+  const [stars,lvText]=level(score,res);
+  const max=Math.max(...STARS.map(s=>num[s.k]),1);
+  const badFirst=['五鬼','絕命','禍害','六煞'].find(k=>num[k]),goodFirst=['天醫','生氣','延年'].find(k=>num[k]);
+  const comment=[badFirst&&BY[badFirst].say,goodFirst&&BY[goodFirst].say].filter(Boolean).join('')||'磁場平穩，變化不大。';
+  $('sumband').hidden=false;
+  sum.innerHTML=`<div class="main">
+    <div class="k">能量分數</div>
+    <div class="big"><span class="sc">${score}</span><span class="lv">${lvText}</span></div>
+    <div class="st" aria-label="${stars} 顆星">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>
+    <hr>
+    <div class="k">主磁場（命格）</div>
+    <div class="s" style="color:${top.c}">${top.k}<small style="font-size:20px">（${top.w}）</small></div>
+    <p>${top.t}</p>
+    <p style="margin-top:12px"><b>結尾磁場：${last.k}</b>（${last.j?'吉':'凶'}），一般認為代表結果。</p>
+    <p style="margin-top:12px">${comment}</p>
+  </div>
+  <div>
+    <h2>八星分布</h2>
+    <div class="bars">${STARS.map(s=>`<div class="bar" style="--c:${s.c}"><span>${s.k}（${s.w}）</span><div class="track"><i style="width:${num[s.k]/max*100}%"></i></div><span>${num[s.k]}</span></div>`).join('')}</div>
+    <div class="score"><div class="ji">吉星<b>${ji}</b></div><div class="xi">凶星<b>${xi}</b></div><div>共配對<b>${res.length}</b></div></div>
+    <p class="hint">出現五鬼，或凶星達兩組以上，等級最高只到「需留意」。</p>
+  </div>`;
+  renderDetail(res,score,lvText,top,last,num,ji,xi);
+}
+
+function renderDetail(res,score,lvText,top,last,num,ji,xi){
+  const n=res.length,T=TYPES.find(x=>x.id===type);
+  const tone=score>=90?'整體能量非常好，吉星主導，屬於很有助力的號碼。':score>=75?'整體能量不錯，吉星明顯多於凶星，大方向順利。':score>=50?'整體能量中上，有助力也有需要注意的地方。':score>=40?'整體能量普通，吉凶互見，好壞都會感受到。':'整體能量偏弱，凶星影響較明顯，建議多留意或考慮調整。';
+  const present=STARS.filter(s=>num[s.k]);
+  const bads=present.filter(s=>!s.j).map(s=>s.k),goods=present.filter(s=>s.j&&s.k!=='伏位').map(s=>s.k);
+  const ov=[
+    `<p>${CTX[type]}</p>`,
+    `<p>這組${T.n}共配出 <b>${n}</b> 組磁場，吉星 ${ji} 組、凶星 ${xi} 組，能量分數 <b>${score}</b> 分，等級「${lvText}」。${tone}</p>`,
+    `<p>出現最多、影響最大的是<b>${top.k}（${top.w}）</b>，代表${top.t}。${DETAIL[top.k].per}</p>`,
+    goods.length?`<p>吉星方面有${goods.join('、')}：${goods.map(k=>BY[k].say).join('')}</p>`:'',
+    bads.length?`<p>需要留意的凶星有${bads.join('、')}：${bads.map(k=>BY[k].say).join('')}</p>`:'<p>沒有出現凶星，磁場相當乾淨。</p>',
+    num['五鬼']?'<p><b>特別提醒：</b>號碼中出現五鬼，五鬼在分數上的影響是一般凶星的三倍，金錢與變動方面要特別有規劃。</p>':'',
+    `<p>最後一組是<b>${last.k}</b>，一般認為結尾代表事情最後的結果與收成，${last.j?'結尾為吉星，代表努力後容易有好的收尾。':'結尾為凶星，代表事情後段容易出狀況，收尾時要多一分小心。'}</p>`
+  ].join('');
+
+  const pos=i=>i===n-1?'結尾・代表結果':i===0?'開頭・代表起始':i<n/3?'前段':i<2*n/3?'中段':'後段';
+  const seq=res.map((r,i)=>{
+    const s=BY[r.fin],prev=i?res[i-1].fin:'';
+    const combo=prev&&prev!==r.fin&&COMBO[prev+r.fin]?`<p class="cb">與前一組「${prev}」連成「${prev}＋${r.fin}」：${COMBO[prev+r.fin]}</p>`:'';
+    const inh=r.orig!==r.fin?`<p>這組含 0，本身是伏位；伏位會承接前一組，所以延續並加強「${r.fin}」的能量。</p>`:'';
+    return `<div style="--c:${s.c}"><span class="h">第 ${i+1} 組　${r.pr}　<b>${s.k}</b>（${s.j?'吉':'凶'}・${s.w}）　<small>${pos(i)}</small></span><p>${LV_NOTE[r.lv]}。${s.say}</p>${inh}${combo}</div>`;
+  }).join('');
+
+  const order=present.slice().sort((a,b)=>num[b.k]-num[a.k]);
+  const L=[['個性','per'],['財運','money'],['事業','work'],['感情','love'],['健康','health'],['建議','tip']];
+  const cards=order.map(s=>`<div class="dc" style="--c:${s.c}"><h4>${s.k}（${s.w}）<small>${s.j?'吉星':'凶星'}・出現 ${num[s.k]} 組</small></h4><dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${DETAIL[s.k][b]}</dd>`).join('')}</dl></div>`).join('');
+
+  $('det').innerHTML=`<h2>詳細解析</h2><div class="ov">${ov}</div><h3 class="sub">逐組解讀</h3><div class="seq">${seq}</div><h3 class="sub">出現的磁場詳解</h3><div class="dets">${cards}</div>`;
+  $('detband').hidden=false;
+}
+
+$('ref').innerHTML=STARS.map(s=>`<tr class="${s.j?'j':'x'}" style="--c:${s.c}"><td>${s.k}（${s.w}）</td><td>${s.t}</td>${[0,2,4,6].map(i=>`<td class="n">${s.p[i]} ${s.p[i+1]}</td>`).join('')}</tr>`).join('');
+$('abc').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>`<div><b>${c}</b>${i+1}</div>`).join('');
+
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  type=b.dataset.t;$('val').value='';renderTabs();run();save();
+});
+$('f').addEventListener('submit',e=>{e.preventDefault();run();save()});
+$('val').addEventListener('input',()=>{if(type!=='phone'||$('val').value.replace(/\D/g,'').length>=10)run();save()});
+
+function save(){
+  const t=TYPES.find(x=>x.id===type);
+  window.claude?.hot?.snapshot?.(()=>({type,val:t.sens?'':$('val').value}));
+}
+function start(d){
+  if(d&&TYPES.some(t=>t.id===d.type))type=d.type;
+  renderTabs();
+  $('val').value=d&&typeof d.val==='string'?d.val:(d&&d.type?'':'0912368139');
+  run();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
